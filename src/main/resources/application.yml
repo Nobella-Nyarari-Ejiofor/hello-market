@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: hello-market
+  # The active profile (znz / dnr / pwt) is chosen at STARTUP via this env var,
+  # which Kubernetes supplies from a ConfigMap. No value here = no market profile.
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:}
+
+server:
+  port: 8080
+
+# Defaults, overridden by whichever profile is active.
+app:
+  market: "none"
+  message: "Hello World - no market profile is active"

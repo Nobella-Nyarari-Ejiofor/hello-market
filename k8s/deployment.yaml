@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-market
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: hello-market }
+  template:
+    metadata:
+      labels: { app: hello-market }
+    spec:
+      containers:
+        - name: hello-market
+          image: <your-registry>/hello-market:0.0.1
+          ports:
+            - containerPort: 8080
+          env:
+            # Pull SPRING_PROFILES_ACTIVE from the ConfigMap. Spring reads it
+            # ONCE at startup, so changing the ConfigMap needs a pod restart.
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: hello-market-config
+                  key: SPRING_PROFILES_ACTIVE

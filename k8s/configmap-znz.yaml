@@ -1,0 +1,10 @@
+# The ConfigMap carries the market selection. Change this (and restart the pod)
+# to switch markets. Make one per market: configmap-znz / -dnr / -pwt.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-market-config
+  namespace: default
+data:
+  # This single key decides which bundled profile (application-<x>.yml) wins.
+  SPRING_PROFILES_ACTIVE: "znz"
